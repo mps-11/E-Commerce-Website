@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumio — Premium Shopping</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE LOADER
+  ═══════════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Lumio<span>.</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Curating your experience…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TOAST NOTIFICATIONS
+  ═══════════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION BAR
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a class="nav-logo" href="#" onclick="showPage('home'); return false;" aria-label="Lumio home">
+        Lumio<em>.</em>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#" class="nav-link active" onclick="showPage('home'); return false;">Home</a></li>
+        <li><a href="#" class="nav-link" onclick="showPage('products'); return false;">Shop</a></li>
+        <li><a href="#" class="nav-link" onclick="scrollTo('categories'); return false;">Collections</a></li>
+        <li><a href="#" class="nav-link" onclick="scrollTo('contact'); return false;">Contact</a></li>
+      </ul>
+
+      <!-- Right Actions -->
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="search-toggle" aria-label="Search" title="Search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+        <button class="nav-icon-btn" id="theme-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="nav-icon-btn cart-icon-btn" id="cart-open-btn" aria-label="Open cart">
+          <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+          <span class="cart-badge" id="cart-badge" aria-label="Cart items">0</span>
+        </button>
+        <button class="btn-nav-cta" onclick="showPage('login')">Sign In</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Dropdown -->
+    <div class="search-dropdown" id="search-dropdown" role="search">
+      <div class="search-dropdown-inner">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input type="search" id="global-search" placeholder="Search products, brands, categories…" autocomplete="off" />
+        <button id="search-close" aria-label="Close search"><i class="fas fa-times" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MINI CART SIDEBAR
+  ═══════════════════════════════════════════ -->
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="mini-cart" id="mini-cart" aria-label="Shopping cart">
+    <div class="mc-header">
+      <h2 class="mc-title">Your Cart</h2>
+      <button class="mc-close" id="cart-close-btn" aria-label="Close cart">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="mc-body" id="mc-body">
+      <div class="mc-empty" id="mc-empty">
+        <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+        <p>Your cart is empty</p>
+        <button class="btn-primary" onclick="closeCart(); showPage('products');">Start Shopping</button>
+      </div>
+    </div>
+    <div class="mc-footer" id="mc-footer" style="display:none;">
+      <div class="mc-totals">
+        <div class="mc-total-row"><span>Subtotal</span><span id="mc-subtotal">$0</span></div>
+        <div class="mc-total-row"><span>Shipping</span><span id="mc-shipping">Free</span></div>
+        <div class="mc-total-row mc-grand"><span>Total</span><span id="mc-total">$0</span></div>
+      </div>
+      <button class="btn-primary btn-full" onclick="closeCart(); showPage('checkout');">
+        <i class="fas fa-lock" aria-hidden="true"></i> Proceed to Checkout
+      </button>
+      <button class="btn-ghost btn-full" onclick="closeCart(); showPage('products');">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN APP — ALL PAGES
+  ═══════════════════════════════════════════ -->
+  <main id="app">
+
+    <!-- ──────────────────────────────────────────
+         HOME PAGE
+    ────────────────────────────────────────── -->
+    <div id="page-home" class="page active">
+
+      <!-- HERO SECTION -->
+      <section class="hero" aria-label="Hero banner">
+        <div class="hero-left">
+          <div class="hero-left-inner">
+            <span class="hero-eyebrow">New Season 2025</span>
+            <h1 class="hero-title">Curated<br>for the<br><em>bold.</em></h1>
+            <p class="hero-body">Premium products handpicked for modern living. Quality that speaks, style that lasts.</p>
+            <div class="hero-cta-row">
+              <button class="btn-hero-primary" onclick="showPage('products')">
+                Shop Now <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+              <button class="btn-hero-ghost" onclick="scrollTo('categories')">Explore</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hstat"><strong>12K+</strong><span>Products</span></div>
+              <div class="hstat-divider"></div>
+              <div class="hstat"><strong>98%</strong><span>Happy customers</span></div>
+              <div class="hstat-divider"></div>
+              <div class="hstat"><strong>50+</strong><span>Brands</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-img-grid">
+            <div class="hero-img-cell hero-img-tall" onclick="openDetail(7)">
+              <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=500&q=80" alt="Merino Crewneck clothing" loading="eager" />
+              <div class="hero-img-label"><span>Clothing</span><strong>Merino Crewneck</strong></div>
+            </div>
+            <div class="hero-img-cell" onclick="openDetail(1)">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Luxury Watch" loading="eager" />
+              <div class="hero-img-label"><span>Accessories</span><strong>Luxury Watch — $299</strong></div>
+            </div>
+            <div class="hero-img-cell" onclick="openDetail(2)">
+              <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" alt="Pro Runner Sneakers" loading="eager" />
+              <div class="hero-img-label"><span>Footwear</span><strong>Pro Sneakers — $129</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST BAR -->
+      <div class="trust-bar" role="list" aria-label="Trust signals">
+        <div class="trust-item" role="listitem">
+          <i class="fas fa-truck" aria-hidden="true"></i>
+          <span>Free shipping over $50</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <i class="fas fa-undo" aria-hidden="true"></i>
+          <span>30-day easy returns</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i>
+          <span>2-year warranty</span>
+        </div>
+        <div class="trust-item" role="listitem">
+          <i class="fas fa-credit-card" aria-hidden="true"></i>
+          <span>Secure checkout</span>
+        </div>
+      </div>
+
+      <!-- CATEGORIES SECTION -->
+      <section class="section" id="categories" aria-labelledby="cat-heading">
+        <div class="container">
+          <div class="sec-header">
+            <div>
+              <span class="sec-eyebrow">Browse by</span>
+              <h2 id="cat-heading" class="sec-title">Shop Categories</h2>
+            </div>
+            <a href="#" class="sec-link" onclick="showPage('products'); return false;">See all →</a>
+          </div>
+          <div class="cat-grid" id="cat-grid" role="list"></div>
+        </div>
+      </section>
+
+      <!-- FEATURED COLLECTION BANNERS -->
+      <section class="feat-banners" aria-label="Featured collections">
+        <div class="container">
+          <div class="feat-grid">
+            <div class="feat-card" onclick="filterAndShow('Electronics')" role="button" tabindex="0" aria-label="Shop Electronics collection">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&q=80" alt="Headphones collection" loading="lazy" />
+              <div class="feat-overlay">
+                <span class="feat-cat">Electronics</span>
+                <strong class="feat-name">Headphones &amp; Audio</strong>
+                <em class="feat-link">Shop collection</em>
+              </div>
+            </div>
+            <div class="feat-card" onclick="filterAndShow('Beauty')" role="button" tabindex="0" aria-label="Shop Beauty collection">
+              <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=700&q=80" alt="Fragrances collection" loading="lazy" />
+              <div class="feat-overlay">
+                <span class="feat-cat">Beauty</span>
+                <strong class="feat-name">Signature Fragrances</strong>
+                <em class="feat-link">Shop collection</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS -->
+      <section class="section section-alt" aria-labelledby="featured-heading">
+        <div class="container">
+          <div class="sec-header">
+            <div>
+              <span class="sec-eyebrow">Handpicked</span>
+              <h2 id="featured-heading" class="sec-title">Featured Products</h2>
+            </div>
+            <a href="#" class="sec-link" onclick="showPage('products'); return false;">View all →</a>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs" id="home-tabs" role="tablist" aria-label="Product categories"></div>
+
+          <!-- Products Grid -->
+          <div class="products-grid" id="home-products" role="list"></div>
+        </div>
+      </section>
+
+      <!-- FLASH DEALS BANNER -->
+      <section class="deals-banner" aria-label="Flash sale">
+        <div class="container">
+          <div class="deals-inner">
+            <div class="deals-text">
+              <span class="deals-tag">⚡ Flash Sale</span>
+              <h2>Up to <em>50% off</em> Electronics</h2>
+              <p>Limited stock — grab yours before it's gone.</p>
+            </div>
+            <div class="deals-timer" aria-label="Countdown timer">
+              <div class="dt-box"><strong id="dt-h">08</strong><span>Hrs</span></div>
+              <div class="dt-sep">:</div>
+              <div class="dt-box"><strong id="dt-m">34</strong><span>Min</span></div>
+              <div class="dt-sep">:</div>
+              <div class="dt-box"><strong id="dt-s">17</strong><span>Sec</span></div>
+            </div>
+            <button class="btn-deals" onclick="filterAndShow('Electronics')">
+              Shop the Sale <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section" aria-labelledby="reviews-heading">
+        <div class="container">
+          <div class="sec-header center">
+            <span class="sec-eyebrow">What they say</span>
+            <h2 id="reviews-heading" class="sec-title">Customer Reviews</h2>
+          </div>
+          <div class="testimonials-grid">
+            <div class="t-card">
+              <div class="t-stars" aria-label="5 stars">★★★★★</div>
+              <p class="t-text">"Absolutely love the quality. Fast shipping, gorgeous packaging, and the product exceeded every expectation."</p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">SR</div>
+                <div><strong class="t-name">Sarah R.</strong><span class="t-role">Verified Buyer</span></div>
+              </div>
+            </div>
+            <div class="t-card t-featured">
+              <div class="t-stars" aria-label="5 stars">★★★★★</div>
+              <p class="t-text">"Lumio has completely changed how I shop. Curated, premium, and always reliable. My absolute go-to store."</p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">MK</div>
+                <div><strong class="t-name">Marcus K.</strong><span class="t-role">Verified Buyer</span></div>
+              </div>
+            </div>
+            <div class="t-card">
+              <div class="t-stars" aria-label="5 stars">★★★★★</div>
+              <p class="t-text">"Best online shopping experience I've had. Checkout is seamless, returns are painless. Highly recommend!"</p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">JP</div>
+                <div><strong class="t-name">Jamie P.</strong><span class="t-role">Verified Buyer</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="newsletter" id="contact" aria-labelledby="nl-heading">
+        <div class="container">
+          <div class="nl-inner">
+            <div class="nl-text">
+              <span class="sec-eyebrow light">Stay in the loop</span>
+              <h2 id="nl-heading">Get exclusive deals first</h2>
+              <p>Join 50,000+ subscribers. Unsubscribe anytime.</p>
+            </div>
+            <form class="nl-form" onsubmit="subscribe(event)" novalidate>
+              <div class="nl-input-wrap">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <input type="email" id="nl-email" placeholder="Enter your email address…" autocomplete="email" required />
+                <button type="submit" class="btn-nl">Subscribe</button>
+              </div>
+              <p class="nl-note"><i class="fas fa-lock" aria-hidden="true"></i> No spam. Unsubscribe anytime.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer" role="contentinfo">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <div class="footer-logo">Lumio<em>.</em></div>
+              <p>Premium products, thoughtfully curated for modern living. Quality over everything.</p>
+              <div class="social-links" aria-label="Social media links">
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                <a href="#" class="social-btn" aria-label="Pinterest"><i class="fab fa-pinterest" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            <nav class="footer-col" aria-label="Shop links">
+              <h3>Shop</h3>
+              <ul>
+                <li><a href="#" onclick="showPage('products'); return false;">New Arrivals</a></li>
+                <li><a href="#" onclick="showPage('products'); return false;">Best Sellers</a></li>
+                <li><a href="#" onclick="filterAndShow('Electronics'); return false;">Sale</a></li>
+                <li><a href="#">Gift Cards</a></li>
+              </ul>
+            </nav>
+            <nav class="footer-col" aria-label="Help links">
+              <h3>Help</h3>
+              <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Track Order</a></li>
+              </ul>
+            </nav>
+            <div class="footer-col">
+              <h3>Contact</h3>
+              <ul class="contact-list">
+                <li><i class="fas fa-envelope" aria-hidden="true"></i> hello@lumio.com</li>
+                <li><i class="fas fa-phone" aria-hidden="true"></i> +1 (800) 555-0199</li>
+                <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> San Francisco, CA</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2025 Lumio. All rights reserved.</p>
+            <div class="footer-payments" aria-label="Accepted payment methods">
+              <i class="fab fa-cc-visa" aria-label="Visa" title="Visa"></i>
+              <i class="fab fa-cc-mastercard" aria-label="Mastercard" title="Mastercard"></i>
+              <i class="fab fa-cc-paypal" aria-label="PayPal" title="PayPal"></i>
+              <i class="fab fa-cc-amex" aria-label="American Express" title="American Express"></i>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ──────────────────────────────────────────
+         PRODUCTS PAGE
+    ────────────────────────────────────────── -->
+    <div id="page-products" class="page">
+      <div class="page-banner">
+        <div class="container">
+          <h1>All Products</h1>
+          <p>Discover our complete collection</p>
+        </div>
+      </div>
+      <div class="container" style="padding: 2rem 1.5rem 5rem;">
+        <!-- Filter Bar -->
+        <div class="filter-bar" role="search" aria-label="Product filters">
+          <div class="filter-tabs-wrap" id="all-tabs" role="tablist"></div>
+          <div class="filter-controls">
+            <div class="search-inline">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" id="product-search" placeholder="Search products…" oninput="applyFilters()" aria-label="Search products" />
+            </div>
+            <select id="sort-select" onchange="applyFilters()" aria-label="Sort products">
+              <option value="default">Sort: Featured</option>
+              <option value="price-low">Price: Low → High</option>
+              <option value="price-high">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="all-products" role="list"></div>
+        <div class="no-results hidden" id="no-results" role="status">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <p>No products found. Try a different search or category.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────────────────────────────────────────
+         PRODUCT DETAIL PAGE
+    ────────────────────────────────────────── -->
+    <div id="page-detail" class="page">
+      <div class="container" style="padding: 2rem 1.5rem 5rem;">
+        <button class="back-btn" onclick="goBack()">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> Back
+        </button>
+        <div id="detail-content"></div>
+      </div>
+    </div>
+
+    <!-- ──────────────────────────────────────────
+         CART PAGE
+    ────────────────────────────────────────── -->
+    <div id="page-cart" class="page">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Shopping Cart</h1>
+          <p id="cart-page-count">0 items in your cart</p>
+        </div>
+      </div>
+      <div class="container cart-page-layout" style="padding: 2rem 1.5rem 5rem;">
+        <div id="cart-page-items"></div>
+        <div id="cart-page-summary"></div>
+      </div>
+    </div>
+
+    <!-- ──────────────────────────────────────────
+         CHECKOUT PAGE
+    ────────────────────────────────────────── -->
+    <div id="page-checkout" class="page">
+      <div class="page-banner">
+        <div class="container">
+          <h1>Checkout</h1>
+          <p>Complete your purchase securely</p>
+        </div>
+      </div>
+      <div class="container checkout-layout" style="padding: 2rem 1.5rem 5rem;">
+        <div class="checkout-forms">
+
+          <!-- Billing Details -->
+          <div class="checkout-card">
+            <h3 class="checkout-step"><span class="step-num">1</span> Billing Details</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="b-first">First Name *</label>
+                <input type="text" id="b-first" placeholder="John" />
+              </div>
+              <div class="form-group">
+                <label for="b-last">Last Name *</label>
+                <input type="text" id="b-last" placeholder="Doe" />
+              </div>
+              <div class="form-group full">
+                <label for="b-email">Email Address *</label>
+                <input type="email" id="b-email" placeholder="john@example.com" />
+              </div>
+              <div class="form-group full">
+                <label for="b-phone">Phone Number</label>
+                <input type="tel" id="b-phone" placeholder="+1 (555) 000-0000" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Address -->
+          <div class="checkout-card">
+            <h3 class="checkout-step"><span class="step-num">2</span> Shipping Address</h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="s-address">Street Address *</label>
+                <input type="text" id="s-address" placeholder="123 Main Street" />
+              </div>
+              <div class="form-group">
+                <label for="s-city">City *</label>
+                <input type="text" id="s-city" placeholder="New York" />
+              </div>
+              <div class="form-group">
+                <label for="s-zip">ZIP Code *</label>
+                <input type="text" id="s-zip" placeholder="10001" />
+              </div>
+              <div class="form-group full">
+                <label for="s-country">Country</label>
+                <select id="s-country">
+                  <option>United States</option>
+                  <option>United Kingdom</option>
+                  <option>Canada</option>
+                  <option>Australia</option>
+                  <option>India</option>
+                  <option>Germany</option>
+                  <option>France</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="checkout-card">
+            <h3 class="checkout-step"><span class="step-num">3</span> Payment Method</h3>
+            <div class="payment-methods" role="radiogroup" aria-label="Payment method">
+              <label class="payment-opt selected" id="pm-card" onclick="selectPayment('card')">
+                <i class="fas fa-credit-card" aria-hidden="true"></i>
+                <span>Card</span>
+                <div class="pm-checkmark"><i class="fas fa-check" aria-hidden="true"></i></div>
+              </label>
+              <label class="payment-opt" id="pm-paypal" onclick="selectPayment('paypal')">
+                <i class="fab fa-paypal" aria-hidden="true"></i>
+                <span>PayPal</span>
+                <div class="pm-checkmark"><i class="fas fa-check" aria-hidden="true"></i></div>
+              </label>
+              <label class="payment-opt" id="pm-upi" onclick="selectPayment('upi')">
+                <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                <span>UPI</span>
+                <div class="pm-checkmark"><i class="fas fa-check" aria-hidden="true"></i></div>
+              </label>
+            </div>
+            <div id="card-fields" class="card-fields">
+              <div class="form-group full">
+                <label>Card Number</label>
+                <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" />
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Expiry (MM/YY)</label>
+                  <input type="text" placeholder="MM/YY" maxlength="5" />
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input type="text" placeholder="123" maxlength="3" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="checkout-summary">
+          <div class="checkout-card sticky-summary">
+            <h3>Order Summary</h3>
+            <div id="co-items"></div>
+            <div id="co-totals"></div>
+            <button class="btn-primary btn-full btn-checkout" onclick="placeOrder()">
+              <i class="fas fa-lock" aria-hidden="true"></i> Place Order
+            </button>
+            <p class="secure-badge"><i class="fas fa-shield-alt" aria-hidden="true"></i> 256-bit SSL Secure Checkout</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────────────────────────────────────────
+         LOGIN PAGE
+    ────────────────────────────────────────── -->
+    <div id="page-login" class="page">
+      <div class="auth-layout">
+        <div class="auth-card">
+          <div class="auth-logo">Lumio<em>.</em></div>
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-sub">Sign in to your account</p>
+          <form class="auth-form" onsubmit="doLogin(event)" novalidate>
+            <div class="form-group">
+              <label for="l-email">Email Address</label>
+              <div class="input-with-icon">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <input type="email" id="l-email" placeholder="you@example.com" required />
+              </div>
+              <span class="field-err" id="l-email-err"></span>
+            </div>
+            <div class="form-group">
+              <label for="l-pass">Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <input type="password" id="l-pass" placeholder="••••••••" required />
+                <button type="button" class="eye-btn" onclick="toggleEye('l-pass', this)" aria-label="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button>
+              </div>
+              <span class="field-err" id="l-pass-err"></span>
+            </div>
+            <div class="form-row-split">
+              <label class="check-label"><input type="checkbox" /> Remember me</label>
+              <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Sign In</button>
+          </form>
+          <div class="auth-divider"><span>or continue with</span></div>
+          <div class="social-auth">
+            <button class="btn-social-auth" onclick="showToast('Google login coming soon!', 'info')">
+              <i class="fab fa-google" aria-hidden="true"></i> Google
+            </button>
+            <button class="btn-social-auth" onclick="showToast('Facebook login coming soon!', 'info')">
+              <i class="fab fa-facebook" aria-hidden="true"></i> Facebook
+            </button>
+          </div>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register'); return false;">Sign up free</a></p>
+        </div>
+        <div class="auth-art" aria-hidden="true">
+          <div class="auth-art-circle a1"></div>
+          <div class="auth-art-circle a2"></div>
+          <div class="auth-art-text">
+            <h3>Shop smarter,<br>live better.</h3>
+            <p>Join thousands of happy customers enjoying premium products at great prices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────────────────────────────────────────
+         REGISTER PAGE
+    ────────────────────────────────────────── -->
+    <div id="page-register" class="page">
+      <div class="auth-layout">
+        <div class="auth-card">
+          <div class="auth-logo">Lumio<em>.</em></div>
+          <h2 class="auth-title">Create account</h2>
+          <p class="auth-sub">Start your journey with Lumio</p>
+          <form class="auth-form" onsubmit="doRegister(event)" novalidate>
+            <div class="form-grid two-col">
+              <div class="form-group">
+                <label for="r-first">First Name</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-user" aria-hidden="true"></i>
+                  <input type="text" id="r-first" placeholder="John" required />
+                </div>
+                <span class="field-err" id="r-first-err"></span>
+              </div>
+              <div class="form-group">
+                <label for="r-last">Last Name</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-user" aria-hidden="true"></i>
+                  <input type="text" id="r-last" placeholder="Doe" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="r-email">Email Address</label>
+              <div class="input-with-icon">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <input type="email" id="r-email" placeholder="you@example.com" required />
+              </div>
+              <span class="field-err" id="r-email-err"></span>
+            </div>
+            <div class="form-group">
+              <label for="r-pass">Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <input type="password" id="r-pass" placeholder="Min 8 characters" required oninput="checkStrength(this.value)" />
+                <button type="button" class="eye-btn" onclick="toggleEye('r-pass', this)" aria-label="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button>
+              </div>
+              <span class="field-err" id="r-pass-err"></span>
+              <div class="strength-bar" id="strength-bar" aria-label="Password strength"></div>
+              <span class="strength-label" id="strength-label"></span>
+            </div>
+            <div class="form-group">
+              <label for="r-confirm">Confirm Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <input type="password" id="r-confirm" placeholder="Re-enter password" required />
+              </div>
+              <span class="field-err" id="r-confirm-err"></span>
+            </div>
+            <label class="check-label" style="margin-bottom:.75rem;">
+              <input type="checkbox" id="r-terms" required /> I agree to the <a href="#">Terms &amp; Privacy Policy</a>
+            </label>
+            <button type="submit" class="btn-primary btn-full">Create Account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login'); return false;">Sign in</a></p>
+        </div>
+        <div class="auth-art" aria-hidden="true">
+          <div class="auth-art-circle a1"></div>
+          <div class="auth-art-circle a2"></div>
+          <div class="auth-art-text">
+            <h3>Your style,<br>your world.</h3>
+            <p>Access exclusive deals and personalized recommendations from day one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       ORDER SUCCESS MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal-backdrop hidden" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <div class="modal-check"><i class="fas fa-check" aria-hidden="true"></i></div>
+      </div>
+      <h2 id="modal-title">Order Placed! 🎉</h2>
+      <p>Thank you! Your order has been confirmed and will be shipped within 24 hours.</p>
+      <div class="modal-details">
+        <div><span>Order ID</span><strong id="modal-order-id">#LM-00001</strong></div>
+        <div><span>Estimated Delivery</span><strong>3–5 Business Days</strong></div>
+        <div><span>Payment</span><strong>Confirmed ✓</strong></div>
+      </div>
+      <button class="btn-primary btn-full" onclick="closeModal()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button id="back-top" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
